@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+/*
+ * Trocado: um táxi ao contrário.
+ * Papel rosa de via carbonada, tinta azul de talão e visor de LED.
+ * O vermelho do LED aparece só no taxímetro.
+ */
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-via: #f4bfc8;
+  --color-via-media: #f9dbe0;
+  --color-via-clara: #fdf1f3;
+  --color-via-funda: #dc8d9d;
+  --color-folha: #fffcfc;
+
+  --color-carbono: #1b2a6b;
+  --color-carbono-fundo: #111b4a;
+  --color-carbono-medio: #45528c;
+
+  --color-vidro: #170a0e;
+  --color-led: #ff4d3d;
+  --color-led-apagado: #34131a;
+  --color-led-legenda: #dcaeb5;
+
+  --color-pago: #0b6b4d;
+  --color-aviso: #7a4300;
+  --color-erro: #ad1c2d;
+
+  --radius-controle: 10px;
+  --radius-caixa: 16px;
+}
+
+/* Archivo é variável na largura: larga nos títulos e valores, estreita nas legendas. */
+@utility largo {
+  font-stretch: 120%;
+  letter-spacing: -0.022em;
+}
+
+@utility estreito {
+  font-stretch: 90%;
+  word-spacing: 0.1em;
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-via-clara);
+    color: var(--color-carbono);
+    line-height: 1.55;
+    word-spacing: 0.07em;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 118%;
+    font-weight: 760;
+    letter-spacing: -0.024em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  button,
+  input,
+  select {
+    word-spacing: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-carbono);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-carbono);
+    color: var(--color-via-clara);
+  }
+}
+
+@layer components {
+  /* Caixa do aparelho */
+  .taximetro {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    padding: 12px;
+    background: linear-gradient(180deg, #1d2b70, var(--color-carbono-fundo) 70%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      inset 0 -3px 0 rgb(0 0 0 / 0.28),
+      0 26px 44px -28px rgb(17 27 74 / 0.75);
+  }
+
+  .vidro {
+    border-radius: 12px;
+    background: radial-gradient(130% 160% at 12% 0%, #2b121a 0%, var(--color-vidro) 58%);
+    box-shadow:
+      inset 0 3px 14px rgb(0 0 0 / 0.75),
+      0 1px 0 rgb(255 255 255 / 0.12);
+  }
+
+  .led-aceso {
+    fill: var(--color-led);
+    filter: drop-shadow(0 0 4px rgb(255 77 61 / 0.5));
+  }
+
+  .led-apagado {
+    fill: var(--color-led-apagado);
+  }
+
+  /* Tecla do aparelho: afunda quando está escolhida */
+  .tecla {
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.78);
+    background: linear-gradient(180deg, #33428c, #27357b);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 2px 0 rgb(0 0 0 / 0.4);
+  }
+
+  .tecla[aria-pressed="true"] {
+    color: #fff;
+    background: #0c1438;
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.65),
+      0 1px 0 rgb(255 255 255 / 0.12);
+    transform: translateY(2px);
+  }
+
+  .taximetro :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Recibo de táxi: papel picotado em cima e embaixo */
+  .recibo {
+    filter: drop-shadow(0 12px 18px rgb(17 27 74 / 0.16));
+  }
+
+  .recibo-papel {
+    --passo: 14px;
+    padding: 1.75rem 1.35rem;
+    background: var(--color-folha);
+    -webkit-mask:
+      radial-gradient(circle at 50% 0, transparent 4px, #000 4.6px) top / var(--passo) 51% repeat-x,
+      radial-gradient(circle at 50% 100%, transparent 4px, #000 4.6px) bottom / var(--passo) 51% repeat-x;
+    mask:
+      radial-gradient(circle at 50% 0, transparent 4px, #000 4.6px) top / var(--passo) 51% repeat-x,
+      radial-gradient(circle at 50% 100%, transparent 4px, #000 4.6px) bottom / var(--passo) 51% repeat-x;
+  }
+
+  .linha-pontilhada {
+    flex: 1;
+    min-width: 1rem;
+    margin: 0 0.5rem;
+    border-bottom: 2px dotted rgb(27 42 107 / 0.28);
+    transform: translateY(-0.3em);
+  }
+
+  /* O recibo sai de dentro do aparelho aos solavancos, como na impressora do táxi */
+  .saida-do-recibo {
+    clip-path: inset(0 -3rem -4rem -3rem);
+  }
+
+  .imprimindo {
+    animation: imprimir 1000ms steps(10, end) both;
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: var(--radius-controle);
+    border: 1.5px solid rgb(27 42 107 / 0.42);
+    background: #fff;
+    padding: 0.6rem 0.85rem;
+    font-size: 1rem;
+    color: var(--color-carbono);
+  }
+
+  .campo::placeholder {
+    color: rgb(69 82 140 / 0.85);
+  }
+
+  .campo:focus-visible {
+    outline: 3px solid rgb(27 42 107 / 0.35);
+    outline-offset: 0;
+    border-color: var(--color-carbono);
+  }
+
+  .campo[aria-invalid="true"] {
+    border-color: var(--color-erro);
+  }
+
+  .campo:disabled {
+    background: var(--color-via-clara);
+    color: var(--color-carbono-medio);
+  }
+
+  select.campo {
+    appearance: none;
+    padding-right: 2.4rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231b2a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+  }
+
+  /* Controle deslizante da conta de rendimento */
+  .deslizante {
+    appearance: none;
+    width: 100%;
+    height: 2.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .deslizante::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(
+      to right,
+      var(--color-via) var(--parte, 50%),
+      rgb(255 255 255 / 0.22) var(--parte, 50%)
+    );
+  }
+
+  .deslizante::-moz-range-track {
+    height: 8px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .deslizante::-moz-range-progress {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--color-via);
+  }
+
+  .deslizante::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -10px;
+    border-radius: 8px;
+    border: 0;
+    background: #fff;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+  }
+
+  .deslizante::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 0;
+    background: #fff;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+  }
+
+  .deslizante:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@keyframes imprimir {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  .recibo {
+    filter: none;
+  }
+}

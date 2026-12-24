@@ -1,0 +1,1 @@
+Taxímetro com visor de LED marcando um valor em dólar. Título: O taxímetro roda, quem recebe é você.

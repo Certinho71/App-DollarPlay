@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Guia: publicar o DollarPlay na Render (Opção B)</title>
+<style>
+  :root{
+    --bg:#0a0e0c; --surface:#0d120f; --card:#151c18; --line:#1f2b24;
+    --mint:#00d26a; --mint-d:#00b359; --gold:#ffc531; --red:#ff6b6b;
+    --text:#e8f0ec; --muted:#9fb3a8; --code:#0a0e0c;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--mint)}
+  code,kbd,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  code{background:var(--code); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.88em; word-break:break-word}
+  .wrap{max-width:860px; margin:0 auto; padding:0 16px}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:40px 0 24px; border-bottom:1px solid var(--line);
+    background:radial-gradient(circle at 1px 1px,#1f2b24 1px,transparent 0) 0 0/24px 24px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem}
+  .logo{width:36px;height:36px;border-radius:11px;background:var(--mint);color:#0a0e0c;display:grid;place-items:center;font-weight:900}
+  .brand b{color:var(--mint)}
+  h1{font-size:clamp(1.8rem,5.5vw,2.8rem); line-height:1.12; margin:18px 0 10px; font-weight:900; letter-spacing:-.02em}
+  h1 em{font-style:normal; color:var(--gold)}
+  .lead{color:var(--muted); font-size:1.08rem; margin:0; max-width:62ch}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .chip{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 12px; font-size:.85rem; font-weight:600}
+
+  /* ---------- Callouts ---------- */
+  .callout{border-radius:var(--radius); padding:16px 18px; margin:18px 0; border:1px solid var(--line); background:var(--card)}
+  .callout h3{margin:0 0 6px; font-size:1rem}
+  .callout p{margin:6px 0 0}
+  .callout ul{margin:8px 0 0; padding-left:20px}
+  .callout.warn{border-color:#ffc53166; background:#1a1608}
+  .callout.warn h3{color:var(--gold)}
+  .callout.danger{border-color:#ff6b6b66; background:#1f1214}
+  .callout.danger h3{color:var(--red)}
+  .callout.ok{border-color:#00d26a66; background:#0f1f16}
+  .callout.ok h3{color:#7dffb8}
+
+  /* ---------- Progresso (fixo no topo) ---------- */
+  .progress{position:sticky; top:0; z-index:20; background:#0a0e0ce6; backdrop-filter:blur(8px);
